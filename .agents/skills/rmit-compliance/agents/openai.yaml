@@ -1,0 +1,3 @@
+interface:
+  display_name: "RMiT Compliance"
+  short_description: "Check code or designs against BNM RMiT"
