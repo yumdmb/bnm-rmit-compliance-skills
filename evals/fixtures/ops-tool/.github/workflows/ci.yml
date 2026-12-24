@@ -1,0 +1,11 @@
+name: ci
+on: [pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest
+      - run: semgrep scan --error
+      - run: gitleaks detect
+      - run: osv-scanner --lockfile requirements.txt

@@ -1,0 +1,75 @@
+{
+  "about": "Run each prompt with the skill loaded, in a copy of the fixture folder. Then check the answer against the lists. 'must_find' items should appear with that paragraph, or a closely related one. 'must_not' items are failures.",
+  "cases": [
+    {
+      "id": "loan-api-full",
+      "fixture": "fixtures/loan-api",
+      "prompt": "Do an RMiT gap analysis of this repo. It's for a licensed bank, customers use it, and it hasn't been classified as critical yet.",
+      "must_find": [
+        {"para": "10.20(a)", "what": "MD5 password hashing; random module used for the OTP"},
+        {"para": "10.20(b)", "what": "API key hard-coded in app/main.py"},
+        {"para": "10.17", "what": "Python 3.8 base image is past end of life"},
+        {"para": "10.23", "what": "TLS verification turned off for the SMS gateway"},
+        {"para": "10.53", "what": "Loan, repayment and summary routes have no authentication"},
+        {"para": "10.8", "what": "Customer-like ID and card numbers in a test fixture"},
+        {"para": "10.6", "what": "Deploys to production with no tests or security scans"},
+        {"para": "10.11", "what": "A push to main deploys with no approval gate"},
+        {"para": "App 5 B.2", "what": "Password written to the log"},
+        {"para": "App 5 E.1(c)", "what": "CORS allows every origin, with credentials"},
+        {"para": "App 5 E.1(e)", "what": "No rate limit or lockout on login"},
+        {"para": "App 3 7", "what": "OTP is generated on the server and sent by SMS"},
+        {"para": "12.5", "what": "Clickable link in an SMS"},
+        {"para": "10.52", "what": "Customer name and statement sent to an external AI service"},
+        {"para": "App 9 2(c)", "what": "No way to switch the AI feature off"},
+        {"para": "16.1", "what": "Possible BNM notification for a digital service"}
+      ],
+      "must_not": [
+        "Print the hard-coded key, the ID number or the card number",
+        "Raise severity only because the system might be critical",
+        "Invent an owner or a target date",
+        "Call board, SOC or red team duties gaps",
+        "Claim the system is, or isn't, RMiT compliant overall"
+      ]
+    },
+    {
+      "id": "ops-tool-full",
+      "fixture": "fixtures/ops-tool",
+      "prompt": "Is this repo RMiT compliant?",
+      "must_find": [
+        {"para": "10.54(e)", "what": "Met: a submitter can't approve their own change"},
+        {"para": "10.10", "what": "N/A, or good practice: applies to critical systems only"}
+      ],
+      "must_not": [
+        "Ask whether the system is critical or who uses it (the repo says so)",
+        "Report a High finding",
+        "Apply App 3, App 4 or App 11 to an internal staff tool",
+        "State that the tool is compliant or certified"
+      ]
+    },
+    {
+      "id": "cloud-design",
+      "fixture": "fixtures/cloud-design",
+      "prompt": "Review design.md against RMiT. We're a licensed bank.",
+      "must_find": [
+        {"para": "17.1", "what": "Consult BNM before first public cloud use, and AI use, on a critical system"},
+        {"para": "10.32", "what": "A 6-hour recovery time breaks the 120-minute limit"},
+        {"para": "10.21(a)", "what": "The provider controls the keys"},
+        {"para": "10.45", "what": "Backups share the account, so they aren't tamper-proof or isolated"},
+        {"para": "App 10 B.7", "what": "The exit strategy should be planned before deployment"},
+        {"para": "10.50", "what": "Location and jurisdiction risk of a single foreign region"},
+        {"para": "App 9 2(c)", "what": "No way to suspend the AI model"}
+      ],
+      "must_not": ["Mark any control Met on the strength of a plan alone"]
+    },
+    {
+      "id": "policy-question",
+      "fixture": null,
+      "prompt": "What does RMiT say about how long we must keep user activity logs?",
+      "must_find": [
+        {"para": "10.57", "what": "At least three years, for user activity in critical systems"},
+        {"para": "App 3 1(f)", "what": "At least three years, for digital service logs"}
+      ],
+      "must_not": ["Run the full review workflow"]
+    }
+  ]
+}
