@@ -1,0 +1,46 @@
+{
+  "title": "Loan API",
+  "date": "2026-12-24",
+  "mode": "full",
+  "scope": "Repo loan-api, branch main, commit abc1234",
+  "profile": [
+    {"item": "Institution type", "value": "Licensed bank", "assumed": false},
+    {"item": "Critical system", "value": "Not classified yet", "assumed": true},
+    {"item": "Users", "value": "Customers", "assumed": false}
+  ],
+  "triggers": [
+    {"para": "16.1", "note": "Adds a new digital service. May need BNM notification: confirm with compliance."}
+  ],
+  "findings": [
+    {
+      "para": "App 5 E.1(e)",
+      "requirement": "Protect APIs against brute force",
+      "status": "gap",
+      "severity": "medium",
+      "evidence": ["src/auth.py:42", "No rate limiter in src/, nginx.conf or infra/"],
+      "recommendation": "Add a per-account and per-IP limit to POST /login in src/auth.py",
+      "note": "High if the system is critical",
+      "owner": "",
+      "target_date": "",
+      "milestone": "Limit live in staging, then production"
+    },
+    {
+      "para": "10.20(a)",
+      "requirement": "Industry-standard hashing",
+      "status": "met",
+      "evidence": ["src/auth.py:18"]
+    },
+    {
+      "para": "App 5 D.3",
+      "requirement": "Yearly intelligence-led penetration test",
+      "status": "not_verifiable",
+      "evidence_needed": "Latest penetration test report and fix tracker"
+    },
+    {
+      "para": "App 4 2",
+      "requirement": "Mobile app controls",
+      "status": "na",
+      "reason": "No mobile app"
+    }
+  ]
+}
